@@ -1,0 +1,162 @@
+
+/* GENERAL IMPROVEMENTS */
+
+body {
+    background:
+        radial-gradient(circle at 85% 10%, rgba(184, 221, 82, 0.95) 0%, transparent 35%),
+        #101827;
+    color: #f1f5f9;
+}
+
+.page-section,
+.home-section,
+.about-section,
+.projects-section,
+.services-section,
+.references-section,
+.contact-section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+/* HEADINGS */
+
+h1, h2, h3 {
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    margin-bottom: 16px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 7px 12px;
+    background-color: #1d3b42;
+    border: 1px solid #315d59;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* PARAGRAPHS */
+
+p {
+    line-height: 1.8;
+}
+
+.home-description,
+.mission,
+.about-text p {
+    font-size: 16px;
+}
+
+/* CARDS */
+
+.project-card,
+.service-card,
+.reference-card {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover,
+.service-card:hover,
+.reference-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* PROJECT IMAGES */
+
+.project-image {
+    border-bottom: 2px solid #64e6c2;
+    height: 150px;
+    width: auto;
+}
+
+/* PROFILE IMAGE */
+
+#profile-photo {
+    height: 120px;
+    width: auto;
+}
+
+/* BUTTONS */
+
+.button-primary,
+.button-secondary {
+    transition: all 0.25s ease;
+}
+
+.button-primary {
+    box-shadow: 0 4px 14px rgba(100, 230, 194, 0.15);
+}
+
+.button-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(100, 230, 194, 0.25);
+}
+
+.button-secondary:hover {
+    background-color: #1a2638;
+    transform: translateY(-2px);
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(13, 39, 88, 0.95);
+    backdrop-filter: blur(12px);
+}
+
+.nav-links a,
+.nav-links a:visited {
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #64e6c2;
+}
+
+/* FORM */
+
+.contact-form {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.form-group input,
+.form-group textarea {
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #8291a5;
+}
+
+/* RESPONSIVE SPACING */
+
+@media (max-width: 700px) {
+    .page-section,
+    .home-section,
+    .about-section,
+    .projects-section,
+    .services-section,
+    .references-section,
+    .contact-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
