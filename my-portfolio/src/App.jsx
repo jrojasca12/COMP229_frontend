@@ -1,12 +1,13 @@
 
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./pages/Navbar";
+import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Services from "./pages/Services";
 import References from "./pages/References";
 import Contact from "./pages/Contact";
+import Dashboard from "./components/Dashboard";
 import "./App.css";
 
 function App() {
@@ -22,6 +23,8 @@ function App() {
                     <Route path="/services" element={<Services />} />
                     <Route path="/references" element={<References />} />
                     <Route path="/contact" element={<Contact />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
+
                 </Routes>
             </main>
         </>
