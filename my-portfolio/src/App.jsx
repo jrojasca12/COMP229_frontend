@@ -8,6 +8,10 @@ import Services from "./pages/Services";
 import References from "./pages/References";
 import Contact from "./pages/Contact";
 import Dashboard from "./components/Dashboard";
+import ListProject from "./components/projects/ListProjects";
+import AddProject from "./components/projects/AddProject";
+// import EditProject from "./components/projects/EditProject";
+
 import "./App.css";
 
 function App() {
@@ -24,7 +28,21 @@ function App() {
                     <Route path="/references" element={<References />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/dashboard" element={<Dashboard />} />
-
+                    <Route path="/projects/list" element={
+                        <PrivateRoute>
+                            <ListProject />
+                        </PrivateRoute>
+                    } />
+                    <Route path="/projects/add" element={
+                        <PrivateRoute>
+                            <AddProject />
+                        </PrivateRoute>
+                    } />
+                    {/* <Route path="/projects/edit/:id" element={
+                        <PrivateRoute>
+                            <EditProject />
+                        </PrivateRoute>
+                    } /> */}
                 </Routes>
             </main>
         </>

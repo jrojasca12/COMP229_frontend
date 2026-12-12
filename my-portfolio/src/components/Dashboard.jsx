@@ -1,5 +1,8 @@
+// import ProjectForm from "/projects/ProjectForm";
+
 function Dashboard() {
     return (
+
         <section className="admin-section">
             <div className="admin-content">
 
@@ -13,12 +16,20 @@ function Dashboard() {
 
 
                 <div className="dashboard-grid">
-                <article className="dashobard-card">
+                {/* <article className="dashobard-card">
                     <h3>Projects</h3>
-                    <p>
-                        uhh project
-                    </p>
-                </article>
+                 <Routes>
+                    <Route path="/ProjectForm" element={<ProjectForm />} />
+
+                </Routes> 
+                    <li>
+                        <ul>Add</ul>
+                        <ul>Edit</ul>
+                        <ul>List One</ul>
+                        <ul>List All</ul>
+
+                    </li>
+                </article> */}
 
                 <article className="dashobard-card">
                     <h3>Services</h3>
