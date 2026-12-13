@@ -7,7 +7,6 @@ import ReferenceForm from "./ReferenceForm";
 
 function AddReference() {
     const navigate = useNavigate();
-
     const [reference, setReference] = useState(new ReferenceModel());
     const [errorMsg, setErrorMsg] = useState('')
 
@@ -17,13 +16,13 @@ function AddReference() {
     };
 
     const handleSubmit = (event) => {
-        event.preventDefault(); // cancel the form submission.
+        event.preventDefault(); // cancel form submission
 
         create(reference)
             .then((res) => {
                 if (res.success) {
-                    alert(res.message + " Id: " + res.data.id);
-                    navigate("/reference/list");
+                    alert(res.message);
+                    navigate("/references/list");
                 }
                 else {
                     setErrorMsg(res.message);
@@ -39,9 +38,9 @@ function AddReference() {
         <div className="container">
             <div className="row">
                 <div className="offset-md-3 col-md-6">
-                    <h1>Add reference Item</h1>
+                    <h1>Add Reference</h1>
                     <p className="flash"><span>{errorMsg}</span></p>
-                    <ReferenceForm 
+                    <ReferenceForm
                         reference={reference}
                         handleChange={handleChange}
                         handleSubmit={handleSubmit}

@@ -1,5 +1,14 @@
+import { list } from "../datasource/api-reference";
+import useList from "../hooks/useList";
+
+// "Maria Lopez" -> "ML"
+const initials = (name = '') =>
+    name.split(' ').filter(Boolean).slice(0, 2).map((word) => word[0].toUpperCase()).join('');
 
 function References() {
+    // References come from the database, through the backend.
+    const { items: references, isLoading, errorMsg } = useList(list);
+
     return (
         <section className="references-section">
             <div className="references-heading">
@@ -11,51 +20,25 @@ function References() {
                 </p>
             </div>
 
+            <p className="flash"><span>{errorMsg}</span></p>
+            {isLoading && <p>Loading...</p>}
+            {!isLoading && !errorMsg && references.length === 0 && <p>No references yet.</p>}
+
             <div className="references-grid">
-                <article className="reference-card">
-                    <div className="quote-mark">"</div>
-                    <p className="testimonial">
-                        "Reference 1"
-                    </p>
-                    <div className="reference-person">
-                        <div className="reference-avatar">R1</div>
-                        <div>
-                            <h3>Reference Name 1</h3>
-                            <p>Professor</p>
-                            <p>Centennial College</p>
+                {references.map((reference) => (
+                    <article className="reference-card" key={reference.id}>
+                        <div className="quote-mark">&ldquo;</div>
+                        <p className="testimonial">{reference.testimonial}</p>
+                        <div className="reference-person">
+                            <div className="reference-avatar">{initials(reference.name)}</div>
+                            <div>
+                                <h3>{reference.name}</h3>
+                                {reference.position && <p>{reference.position}</p>}
+                                {reference.company && <p>{reference.company}</p>}
+                            </div>
                         </div>
-                    </div>
-                </article>
-
-                <article className="reference-card">
-                    <div className="quote-mark">"</div>
-                    <p className="testimonial">
-                        "Reference 2"
-                    </p>
-                    <div className="reference-person">
-                        <div className="reference-avatar">R2</div>
-                        <div>
-                            <h3>Reference Name 2</h3>
-                            <p>Manager</p>
-                            <p>Company Name</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article className="reference-card">
-                    <div className="quote-mark">"</div>
-                    <p className="testimonial">
-                        "Reference 3"
-                    </p>
-                    <div className="reference-person">
-                        <div className="reference-avatar">R3</div>
-                        <div>
-                            <h3>Reference Name 3</h3>
-                            <p>Manager</p>
-                            <p>Centennial College</p>
-                        </div>
-                    </div>
-                </article>
+                    </article>
+                ))}
             </div>
         </section>
     );

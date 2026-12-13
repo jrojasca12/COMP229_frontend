@@ -28,7 +28,7 @@ function ListProjectItem({ project, onRemove }) {
     return (
         <tr >
             <td className="text-center"> {project.title || ''} </td>
-            <td className="text-center"> {project.completion ? new Date(project.completion).toLocaleDateString() : ''} </td>
+            <td className="text-center"> {project.completion ? new Date(project.completion).toLocaleDateString(undefined, { timeZone: 'UTC' }) : ''} </td>
             <td className="text-center"> {project.description || ''} </td>
             <td className="text-center">
                 <Link className="btn bg-primary btn-primary btn-sm" to={'/projects/edit/' + project.id}>

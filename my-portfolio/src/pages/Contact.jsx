@@ -1,5 +1,8 @@
+import { useNavigate } from "react-router-dom";
 
 function Contact() {
+    const navigate = useNavigate();
+
     return (
         <section className="contact-section">
             <div className="contact-heading">
@@ -18,7 +21,7 @@ function Contact() {
                         I'm interested in learning, collaborating on
                         projects, and exploring opportunities in technology.
                     </p>
-                    <p><strong>Email:</strong> your.email@example.com</p>
+                    <p><strong>Email:</strong> jrojasca@my.centennialcollege.ca</p>
                     <p><strong>Location:</strong> Toronto, Ontario, Canada</p>
                 </div>
 
@@ -27,7 +30,7 @@ function Contact() {
                     onSubmit={(event) => {
                         event.preventDefault();
                         alert("Thank you! Your form has been submitted.");
-                        window.location.href = "/";
+                        navigate("/");
                     }}
                 >
                     <div className="form-row">

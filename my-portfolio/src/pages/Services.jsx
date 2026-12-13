@@ -1,5 +1,10 @@
+import { list } from "../datasource/api-service";
+import useList from "../hooks/useList";
 
 function Services() {
+    // Services come from the database, through the backend.
+    const { items: services, isLoading, errorMsg } = useList(list);
+
     return (
         <section className="services-section">
             <div className="services-heading">
@@ -11,33 +16,18 @@ function Services() {
                 </p>
             </div>
 
+            <p className="flash"><span>{errorMsg}</span></p>
+            {isLoading && <p>Loading...</p>}
+            {!isLoading && !errorMsg && services.length === 0 && <p>No services yet.</p>}
+
             <div className="services-grid">
-                <article className="service-card">
-                    <div className="service-icon">01</div>
-                    <h3>Web Development</h3>
-                    <p>
-                        Creating websites with HTML, CSS, JavaScript,
-                        and React to build clear and user-friendly interfaces.
-                    </p>
-                </article>
-
-                <article className="service-card">
-                    <div className="service-icon">02</div>
-                    <h3>Software Development</h3>
-                    <p>
-                        Developing programming skills to create applications
-                        that organize information and solve practical problems.
-                    </p>
-                </article>
-
-                <article className="service-card">
-                    <div className="service-icon">03</div>
-                    <h3>Database Management</h3>
-                    <p>
-                        Learning to design databases, organize data,
-                        and write SQL queries to retrieve information.
-                    </p>
-                </article>
+                {services.map((service, index) => (
+                    <article className="service-card" key={service.id}>
+                        <div className="service-icon">{String(index + 1).padStart(2, '0')}</div>
+                        <h3>{service.title}</h3>
+                        <p>{service.description}</p>
+                    </article>
+                ))}
             </div>
         </section>
     );

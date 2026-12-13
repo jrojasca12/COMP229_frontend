@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from "react-router-dom";
 import { getone, update } from "../../datasource/api-service";
 import ServiceModel from "../../datasource/serviceModel";
@@ -11,11 +11,12 @@ function EditService() {
     const [service, setService] = useState(new ServiceModel());
     const [errorMsg, setErrorMsg] = useState('')
 
+    // Load the current values from the backend to fill the form.
     useEffect(() => {
         getone(id)
             .then((res) => {
                 if (res.success) {
-                    setService(res.data || []);
+                    setService(res.data || {});
                 }
                 else {
                     setErrorMsg(res.message);
@@ -25,7 +26,7 @@ function EditService() {
                 setErrorMsg(err.message);
                 console.log(err);
             });
-    }, [id, navigate]);
+    }, [id]);
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -55,7 +56,7 @@ function EditService() {
         <div className="container">
             <div className="row">
                 <div className="offset-md-3 col-md-6">
-                    <h1>Add Service Item</h1>
+                    <h1>Edit Service</h1>
                     <p className="flash"><span>{errorMsg}</span></p>
                     <ServiceForm
                         service={service}

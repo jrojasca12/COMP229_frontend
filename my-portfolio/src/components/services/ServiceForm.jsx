@@ -12,23 +12,12 @@ function ServiceForm( {service, handleChange, handleSubmit } ) {
                 <input
                     id="titleTextField"
                     name="title"
+                    type="text"
                     className="form-control"
                     placeholder="Enter the title of the service"
                     value={service.title || ""}
                     onChange={handleChange}
                     required
-                />
-            </div>
-
-            <div className="form-group">
-                <label htmlFor="CompletionTextField">Completion</label>
-                <input
-                    id="CompletionTextField"
-                    name="completion"
-                    type="date"
-                    className="form-control"
-                    value={service.completion ? new Date(service.completion).toISOString().split('T')[0] : ""}
-                    onChange={handleChange}
                 />
             </div>
 

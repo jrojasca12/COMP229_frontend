@@ -7,7 +7,6 @@ import ServiceForm from "./ServiceForm";
 
 function AddService() {
     const navigate = useNavigate();
-
     const [service, setService] = useState(new ServiceModel());
     const [errorMsg, setErrorMsg] = useState('')
 
@@ -22,7 +21,7 @@ function AddService() {
         create(service)
             .then((res) => {
                 if (res.success) {
-                    alert(res.message + " Id: " + res.data.id);
+                    alert(res.message);
                     navigate("/services/list");
                 }
                 else {
@@ -39,9 +38,9 @@ function AddService() {
         <div className="container">
             <div className="row">
                 <div className="offset-md-3 col-md-6">
-                    <h1>Add Service Item</h1>
+                    <h1>Add Service</h1>
                     <p className="flash"><span>{errorMsg}</span></p>
-                    <ServiceForm 
+                    <ServiceForm
                         service={service}
                         handleChange={handleChange}
                         handleSubmit={handleSubmit}

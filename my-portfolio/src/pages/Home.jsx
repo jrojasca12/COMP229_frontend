@@ -1,9 +1,10 @@
+import { Link } from "react-router-dom";
 
 function Home() {
     return (
         <section className="home-section">
             <div className="home-content">
-                <p className="eyebrow">SOFTWARE DEVELOPMENT STUDENT</p>
+                <p className="eyebrow">SOFTWARE ENGINEERING STUDENT</p>
 
                 <h1>
                     Hello, I'm <span className="accent">Juan Rojas.</span>
@@ -25,13 +26,13 @@ function Home() {
                 </p>
 
                 <div className="home-buttons">
-                    <a href="/projects" className="button-primary">
+                    <Link to="/projects" className="button-primary">
                         View My Projects
-                    </a>
+                    </Link>
 
-                    <a href="/about" className="button-secondary">
+                    <Link to="/about" className="button-secondary">
                         About Me
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>

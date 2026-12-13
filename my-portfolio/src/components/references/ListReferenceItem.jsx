@@ -4,20 +4,17 @@ import { remove } from "../../datasource/api-reference";
 
 function ListReferenceItem({ reference, onRemove }) {
 
-    const handleRemove = (id)=>{
+    const handleRemove = (id) => {
 
-        if(window.confirm('Are you sure you want to delete this item?')){
+        if (window.confirm('Are you sure you want to delete this item?')) {
             remove(id)
-                .then((res)=>{
-                    if(res.success){
-                        window.alert(res.message);
+                .then((res) => {
+                    window.alert(res.message);
+                    if (res.success) {
                         onRemove();
                     }
-                    else{
-                        window.alert(res.message);
-                    }
                 })
-                .catch((err)=>{
+                .catch((err) => {
                     console.log(err);
                     window.alert(err.message);
                 })
@@ -27,9 +24,10 @@ function ListReferenceItem({ reference, onRemove }) {
 
     return (
         <tr >
-            <td className="text-center"> {reference.title || ''} </td>
-            <td className="text-center"> {reference.completion ? new Date(reference.completion).toLocaleDateString() : ''} </td>
-            <td className="text-center"> {reference.description || ''} </td>
+            <td className="text-center"> {reference.name || ''} </td>
+            <td className="text-center"> {reference.testimonial || ''} </td>
+            <td className="text-center"> {reference.position || ''} </td>
+            <td className="text-center"> {reference.company || ''} </td>
             <td className="text-center">
                 <Link className="btn bg-primary btn-primary btn-sm" to={'/references/edit/' + reference.id}>
                     <i className="fas fa-pencil-alt"></i>

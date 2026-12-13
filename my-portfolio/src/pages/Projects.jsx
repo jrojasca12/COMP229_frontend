@@ -1,29 +1,10 @@
-
+import { list } from "../datasource/api-project";
+import useList from "../hooks/useList";
 
 function Projects() {
-    const projects = [
-        {
-            title: "Smart Driving Assistant",
-            description: "A project exploring driving safety features and driver assistance technology.",
-            role: "Project Developer",
-            date: "October 2026",
-            image: "/driving-assistant.jpg"
-        },
-        {
-            title: "Inventory Management System",
-            description: "An application concept for organizing products and tracking inventory.",
-            role: "Developer",
-            date: "September 2026",
-            image: "/inventory-system.jpg"
-        },
-        {
-            title: "Personal Portfolio Website",
-            description: "A website showcasing my background, skills, and projects.",
-            role: "Web Developer",
-            date: "October 2026",
-            image: "/portfolio.jpg"
-        }
-    ];
+    // Projects come from the database, through the backend.
+    const { items: projects, isLoading, errorMsg } = useList(list);
+
     return (
         <section className="projects-section">
             <div className="projects-heading">
@@ -32,20 +13,29 @@ function Projects() {
                 <p>Here are some projects I've worked on or am developing.</p>
             </div>
 
+            <p className="flash"><span>{errorMsg}</span></p>
+            {isLoading && <p>Loading...</p>}
+            {!isLoading && !errorMsg && projects.length === 0 && <p>No projects yet.</p>}
+
             <div className="projects-grid">
                 {projects.map((project) => (
-                    <article className="project-card" key={project.title}>
-                        <img
-                            src={project.image}
-                            alt={project.title}
-                            className="project-image"
-                        />
+                    <article className="project-card" key={project.id}>
+                        {project.image &&
+                            <img
+                                src={project.image}
+                                alt={project.title}
+                                className="project-image"
+                            />}
 
                         <div className="project-info">
                             <h3>{project.title}</h3>
                             <p>{project.description}</p>
-                            <p><strong>My role:</strong> {project.role}</p>
-                            <p><strong>Date:</strong> {project.date}</p>
+                            {project.completion &&
+                                <p>
+                                    <strong>Completed:</strong>{" "}
+                                    {new Date(project.completion).toLocaleDateString(undefined,
+                                        { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+                                </p>}
                         </div>
                     </article>
                 ))}

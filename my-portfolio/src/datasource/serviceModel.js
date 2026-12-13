@@ -1,8 +1,8 @@
-class TitletModel {
+class ServiceModel {
     constructor(title, description){
         this.title = title;
         this.description = description;
     }
 }
 
-export default TitleModel;
+export default ServiceModel;

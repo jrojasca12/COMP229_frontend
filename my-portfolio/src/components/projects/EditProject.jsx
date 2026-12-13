@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from "react-router-dom";
 import { getone, update } from "../../datasource/api-project";
 import ProjectModel from "../../datasource/projectModel";
@@ -15,7 +15,7 @@ function EditProject() {
         getone(id)
             .then((res) => {
                 if (res.success) {
-                    setProject(res.data || []);
+                    setProject(res.data || {});
                 }
                 else {
                     setErrorMsg(res.message);
@@ -55,7 +55,7 @@ function EditProject() {
         <div className="container">
             <div className="row">
                 <div className="offset-md-3 col-md-6">
-                    <h1>Add Project Item</h1>
+                    <h1>Edit Project Item</h1>
                     <p className="flash"><span>{errorMsg}</span></p>
                     <ProjectForm
                         project={project}

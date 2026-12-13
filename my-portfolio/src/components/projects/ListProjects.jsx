@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
 import { list } from '../../datasource/api-project';
 import ListProjectItem from './ListProjectItem';
@@ -42,12 +42,15 @@ return (
                         <i className="fas fa-plus-circle"></i>
                         Add a new Item
                     </Link>
+                    &nbsp;
+                    <Link to="/admin" className="btn btn-secondary align-self-end" role="button">
+                        <i className="fas fa-gauge"></i> Dashboard
+                    </Link>
                 </div>
                 <br />
                 <br />
                 <div className="table-responsive" >
                     {isLoading && <div>Loading...</div>}
-                    {!isLoading && console.log("Project List: ", projectList)}
                     {!isLoading && projectList.length === 0 && <div>No projects found.</div>}
                     {!isLoading && projectList.length > 0 &&
                         <table className="table table-bordered table-striped table-hover">

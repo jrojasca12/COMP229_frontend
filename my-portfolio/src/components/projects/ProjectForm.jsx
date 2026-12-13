@@ -45,6 +45,19 @@ function ProjectForm( {project, handleChange, handleSubmit } ) {
                 />
             </div>
 
+            <div className="form-group">
+                <label htmlFor="imageTextField">Image URL</label>
+                <input
+                    id="imageTextField"
+                    name="image"
+                    type="text"
+                    className="form-control"
+                    placeholder="Optional: link to an image for the project"
+                    value={project.image || ""}
+                    onChange={handleChange}
+                />
+            </div>
+
             <button className="btn btn-primary" type="submit">
                 <i className="fas fa-edit"></i> Submit
             </button>
